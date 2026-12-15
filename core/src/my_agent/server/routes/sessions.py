@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
@@ -16,6 +17,7 @@ from ..deps import get_runtime
 from ..runtime import AppRuntime
 
 router = APIRouter(tags=["sessions"], prefix="/v1/sessions")
+logger = logging.getLogger(__name__)
 
 
 class CreateSessionRequest(BaseModel):
@@ -72,15 +74,35 @@ async def session_context(session_id: str, request: Request) -> dict[str, Any]:
 
 
 
+
+
     runtime: AppRuntime = get_runtime(request)
-    session = await _load(runtime, session_id)
+    
+    
+    await _load(runtime, session_id)
+    
+    
+    
+    
+    session = await runtime.get_session(session_id)
 
     
     
     model_id = session.model_id or runtime.registry.default_id
     limit = runtime.effective_context_tokens(model_id)
+    
     used = session.memory.context_tokens()
     threshold = runtime.config.settings.agent.compress_threshold
+    
+    
+    logger.info(
+        "session_context sid=%s used=%s limit=%s msgs=%s summary=%s",
+        session_id,
+        used,
+        limit,
+        len(session.memory),
+        len(session.memory.summary),
+    )
 
     return {
         "used_tokens": used,
@@ -103,7 +125,10 @@ async def compress_session(session_id: str, request: Request) -> dict[str, Any]:
 
 
     runtime: AppRuntime = get_runtime(request)
-    session = await _load(runtime, session_id)
+    
+    await _load(runtime, session_id)
+    
+    session = await runtime.get_session(session_id)
 
     if len(runtime.registry) == 0:
         raise HTTPException(

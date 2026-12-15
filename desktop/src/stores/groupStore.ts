@@ -1,7 +1,12 @@
 import { create } from 'zustand'
 
 import { addFilesTo, readyFileIds } from '@/services/attachments'
-import { pickGroupAvatar } from '@/services/avatarPack'
+import {
+  avatarTokenForUrl,
+  normalizeStoredAvatar,
+  pickGroupAvatar,
+  resolveGroupAvatar,
+} from '@/services/avatarPack'
 import { useAppStore } from '@/stores/appStore'
 import { useNotificationStore } from '@/stores/notificationStore'
 import type {
@@ -467,21 +472,47 @@ async function assignMissingGroupAvatars(
   if (!api) return
 
   
-  
-  
-  const used = new Set(groups.map((item) => item.avatar).filter(Boolean))
-  const patched: GroupProfile[] = []
-  for (const group of groups) {
-    if (group.avatar) continue
-    const picked = pickGroupAvatar(used, group.id)
-    if (!picked) continue
-    used.add(picked)
-    patched.push({ ...group, avatar: picked })
+  const normalized: GroupProfile[] = groups.map((group) => {
+    if (!group.avatar) return group
+    const stored = normalizeStoredAvatar(group.avatar, 'group')
+    return stored === group.avatar ? group : { ...group, avatar: stored }
+  })
+  for (let i = 0; i < groups.length; i += 1) {
+    if (!normalized[i].avatar || normalized[i].avatar === groups[i].avatar) continue
+    try {
+      await api.updateGroup(groups[i].id, { avatar: normalized[i].avatar })
+    } catch {
+      
+    }
   }
-  if (patched.length === 0) return
 
   
-  const byId = new Map(patched.map((item) => [item.id, item]))
+  
+  
+  const used = new Set(
+    normalized.map((group) => resolveGroupAvatar(group)).filter(Boolean),
+  )
+  const patched: GroupProfile[] = []
+  for (const group of normalized) {
+    if (group.avatar) continue
+    const pickedUrl = pickGroupAvatar(used, group.id)
+    if (!pickedUrl) continue
+    used.add(pickedUrl)
+    patched.push({
+      ...group,
+      avatar: avatarTokenForUrl(pickedUrl, 'group') || pickedUrl,
+    })
+  }
+
+  
+  const byId = new Map<string, GroupProfile>()
+  for (let i = 0; i < groups.length; i += 1) {
+    if (normalized[i].avatar !== groups[i].avatar) byId.set(normalized[i].id, normalized[i])
+  }
+  for (const item of patched) byId.set(item.id, item)
+  if (byId.size === 0) return
+
+  
   set({ groups: get().groups.map((item) => byId.get(item.id) ?? item) })
 
   for (const group of patched) {

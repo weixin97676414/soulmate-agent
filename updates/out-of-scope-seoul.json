@@ -1,8 +1,8 @@
 {
-  "version": "1.0.4",
-  "generated_at": "2026-11-21T17:26:57.109Z",
-  "exe_sha256": "b957b8dc580d24a019280c3f890021674aa51dfdc2f5f44d3865d425c19762e7",
-  "asar_sha256": "30b24919b515b1e74579ee77decfce0dc26a8a50acf7919bb3cbf63de01ffc9e",
+  "version": "1.0.5",
+  "generated_at": "2026-12-15T21:55:18.924Z",
+  "exe_sha256": "a7d4a80f6ebf9ff9b4d37313762f4259f3c32bb9c939f92dbcba94b3968fd72c",
+  "asar_sha256": "cff87e2b041df3b54636c337bdf70cd04f08ebac2bbcc3caa7bc1e0ca069b79d",
   "entries": [
     [
       "LICENSE.electron.txt",
@@ -16405,12 +16405,20 @@
       88576
     ],
     [
+      "resources/agent-core/_internal/zstandard/_cffi.cp314-win_amd64.pyd",
+      699392
+    ],
+    [
+      "resources/agent-core/_internal/zstandard/backend_c.cp314-win_amd64.pyd",
+      545280
+    ],
+    [
       "resources/agent-core/agent-core.exe",
-      63753217
+      63827535
     ],
     [
       "resources/app.asar",
-      49578116
+      49578201
     ],
     [
       "resources/elevate.exe",

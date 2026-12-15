@@ -1,6 +1,11 @@
 import { AVATAR_MAX_SIZE, readImageAsDataUrl } from '@/lib/image'
 
-import { CUSTOM_AVATARS } from '@/services/avatarPack'
+import {
+  CUSTOM_AVATARS,
+  avatarTokenForUrl,
+  normalizeStoredAvatar,
+  storedAvatarUrl,
+} from '@/services/avatarPack'
 
 
 
@@ -31,9 +36,21 @@ const DEFAULT_NICKNAME = '宿主'
 let cached: UserProfile | null = null
 
 
+
+
+
+
+
+
 function pickDefaultAvatar(): string {
   if (CUSTOM_AVATARS.length === 0) return ''
-  return CUSTOM_AVATARS[Math.floor(Math.random() * CUSTOM_AVATARS.length)] ?? ''
+  const url = CUSTOM_AVATARS[Math.floor(Math.random() * CUSTOM_AVATARS.length)] ?? ''
+  return avatarTokenForUrl(url, 'custom') || normalizeStoredAvatar(url, 'custom')
+}
+
+
+function toStoredAvatar(avatar: string): string {
+  return normalizeStoredAvatar(avatar, 'custom')
 }
 
 export function loadUserProfile(): UserProfile {
@@ -43,19 +60,28 @@ export function loadUserProfile(): UserProfile {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
       const saved = JSON.parse(raw) as Partial<UserProfile>
+      
+      
+      const stored = normalizeStoredAvatar(saved.avatar ?? '', 'custom') || pickDefaultAvatar()
       profile = {
         
         
         nickname: saved.nickname ?? DEFAULT_NICKNAME,
         
         
-        avatar: saved.avatar || pickDefaultAvatar(),
+        avatar: storedAvatarUrl(stored, 'custom'),
       }
     } else {
-      profile = { nickname: DEFAULT_NICKNAME, avatar: pickDefaultAvatar() }
+      profile = {
+        nickname: DEFAULT_NICKNAME,
+        avatar: storedAvatarUrl(pickDefaultAvatar(), 'custom'),
+      }
     }
   } catch {
-    profile = { nickname: DEFAULT_NICKNAME, avatar: pickDefaultAvatar() }
+    profile = {
+      nickname: DEFAULT_NICKNAME,
+      avatar: storedAvatarUrl(pickDefaultAvatar(), 'custom'),
+    }
   }
   cached = profile
   
@@ -67,7 +93,10 @@ export function loadUserProfile(): UserProfile {
 export function saveUserProfile(profile: UserProfile): void {
   cached = profile
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile))
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...profile, avatar: toStoredAvatar(profile.avatar) }),
+    )
   } catch {
     
   }

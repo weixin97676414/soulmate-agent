@@ -146,9 +146,19 @@ async def _normalize_group_avatar(runtime: AppRuntime, raw: str | None) -> str:
 
 
 
+
+
+
+
+
     text = (raw or "").strip()
     if not text:
         return ""
+    if text.startswith("pool:group:"):
+        suffix = text[len("pool:group:") :]
+        if suffix.isdigit() and 1 <= int(suffix) <= 999:
+            return text
+        raise HTTPException(status_code=400, detail="群头像标识格式不正确。")
     
     
     if text.startswith("data:"):

@@ -432,6 +432,16 @@ class Agent:
         
         text_persisted = False
 
+        
+        
+        
+        
+        
+        
+        
+        
+        compressed_this_turn = False
+
         try:
             while iteration < self.config.max_iterations:
                 iteration += 1
@@ -454,7 +464,20 @@ class Agent:
 
                     
                     
-                    if self.context_guard.should_compress(self.memory, self.config.token_limit):
+                    
+                    
+                    
+                    logger.info(
+                        "engine step=%s 上下文检查 used=%s limit=%s",
+                        iteration,
+                        self.memory.estimated_tokens(),
+                        self.config.token_limit,
+                    )
+                    if (
+                        not compressed_this_turn
+                        and self.context_guard.should_compress(self.memory, self.config.token_limit)
+                    ):
+                        compressed_this_turn = True  
                         if await self.context_guard.compress(
                             self.utility_llm, self.memory, token_limit=self.config.token_limit
                         ):
@@ -462,6 +485,10 @@ class Agent:
                                 "context_compressed",
                                 {"summary_chars": len(self.memory.summary)},
                             )
+                            
+                            
+                            
+                            continue
 
                     retried_for_overflow = False
                     
@@ -469,6 +496,12 @@ class Agent:
                     while True:
                         produced = False
                         try:
+                            logger.info(
+                                "engine step=%s 发起模型请求 model=%s ctx_msgs=%s",
+                                iteration,
+                                self.llm.model_name,
+                                len(self.memory.get_context()),
+                            )
                             
                             
                             

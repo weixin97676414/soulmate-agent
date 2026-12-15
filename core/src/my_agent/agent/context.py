@@ -32,6 +32,7 @@
 from __future__ import annotations
 
 import logging
+import re as _re
 from dataclasses import dataclass
 
 from ..errors import ContextOverflowError, LLMError
@@ -90,25 +91,67 @@ class ContextPolicy:
     summarize_budget_tokens: int = 6000
 
 
-_SUMMARIZE_SYSTEM = """你是一个对话记录压缩器。把用户提供的对话片段压缩成简短摘要。
 
-要求：
-1. **只保留事实**：用户的目标与偏好、已达成的约定、涉及的文件名与路径、
-   关键数据与数字、已经排除掉的方案及原因、尚未解决的问题。
-2. 不要复述寒暄、不要评论、不要输出"以上是摘要"之类的话，直接给摘要正文。
-3. 不要编造片段里没有的信息。
-4. **时间要落到绝对日期**：片段里每条消息前都有 `[月-日 时:分]`，遇到"昨天""上周"
-   "刚才"这类相对说法，请换算成具体日期写进摘要（例如"9 月 24 日改过方案"）。
-   摘要会被用在很久以后的对话里，相对时间在那里等于没有信息。
-5. 用简体中文，条目式，尽量紧凑。"""
 
-_MERGE_SYSTEM = """你在合并几段对话摘要。把它们整合成一段连续的摘要。
 
-要求：
-1. 合并重复信息，保留所有**事实性约定**（文件名、路径、数字、口径、已排除的方案）。
-2. 按时间先后组织，不要分类罗列；时间用**绝对日期**，不要保留"昨天/上周"这类说法。
-3. 不要评论，不要输出"以下是合并结果"之类的话，直接给摘要正文。
-4. 用简体中文，条目式，尽量紧凑。"""
+
+
+
+
+
+
+
+
+
+CHECKPOINT_HEADINGS = (
+    "目标",          
+    "待办请求",      
+    "进行中",        
+    "下一步",        
+    "已完成",        
+    "已定决策",      
+    "约束与偏好",    
+    "精确标识符",    
+    "未核实内容",    
+)
+
+
+
+CHECKPOINT_BUDGET_TOKENS = 6000
+CHECKPOINT_REWRITE_RATIO = 1.5
+
+_SUMMARIZE_SYSTEM = """你是一个上下文压缩助手。读一段用户与助手的对话，按下面**固定的九个标题**、**严格按此顺序**输出结构化摘要。不要续写对话，不要回答对话里的任何问题，只输出摘要正文。
+
+标题（一个都不能少，没有内容就写 (none)）：
+1. 目标 —— 这段对话想达成什么
+2. 待办请求 —— 每个尚未完整回答或完成的请求，**引用其原话**
+3. 进行中 —— 压缩发生时正在做的工作
+4. 下一步 —— 接下来该做什么
+5. 已完成 —— 已经做完的事
+6. 已定决策 —— 做出的选择及其理由
+7. 约束与偏好 —— 对话中声明的每条规则、偏好或限制，注明来源
+8. 精确标识符 —— 文件路径、命令、URL、ID、名称、数字、报错信息，**逐字照抄**
+9. 未核实内容 —— 尚未有人验证的说法、猜测或结果
+
+规则：
+- 每条消息前面有 `[月-日 时:分]`，遇到"昨天""上周""刚才"等相对时间，换算成绝对日期写进摘要（例如"9 月 24 日改过方案"）。摘要会被用在很久以后，相对时间等于没有信息。
+- 只记录**最新状态**：后来的消息完成、改变或取消了某事，就只写最新那条，不要保留已被覆盖的旧状态。
+- 不要编造片段里没有的信息；不要复述寒暄；不要评论；不要输出"以上是摘要"之类的话。
+- 用简体中文，条目式，尽量紧凑。预算约 6000 token，超太多会被要求重写。"""
+
+_MERGE_SYSTEM = """你在把新摘要合并进**已有的 checkpoint**。按固定的九个标题输出合并后的 checkpoint：
+
+1. 目标 / 2. 待办请求 / 3. 进行中 / 4. 下一步 / 5. 已完成 / 6. 已定决策 / 7. 约束与偏好 / 8. 精确标识符 / 9. 未核实内容
+
+合并规则（逐条照做）：
+- **未变的内容逐字保留**，不要改写措辞；
+- 已完成的事项移到「已完成」；
+- 新增的内容加进对应标题；
+- 后来消息取消或覆盖了旧内容，只保留最新状态；
+- 超过预算时，**优先删掉「已完成」里最旧的内容**；
+- 没有内容的标题写 (none)，一个标题都不能少；
+- 时间一律绝对日期，不保留"昨天/上周"这类说法。
+不要评论，直接输出 checkpoint 正文，用简体中文。"""
 
 
 def render_transcript(messages: list[Message]) -> str:
@@ -141,6 +184,73 @@ def render_transcript(messages: list[Message]) -> str:
     return "\n".join(lines)
 
 
+
+
+
+
+
+
+
+
+_FACTORY_PATTERNS = (
+    _re.compile(r"(?:文件|路径)\s*[:：]\s*([^\s，。；]+)"),
+    _re.compile(r"(\b[a-zA-Z0-9_./\\-]{6,}\b)"),
+    _re.compile(r"(\b(?:error|failed|exception|timeout)\b[^\n]{0,120})", _re.I),
+)
+
+
+def deterministic_checkpoint(messages: list[Message], *, max_chars: int = 6000) -> str:
+
+
+
+
+
+    asks: list[str] = []
+    constraints: list[str] = []
+    identifiers: list[str] = []
+    unverified: list[str] = []
+    for message in messages:
+        if message.role == "system":
+            continue
+        text = (message.content or "").strip()
+        if not text:
+            continue
+        for pattern in _FACTORY_PATTERNS:
+            for match in pattern.findall(text):
+                value = match if isinstance(match, str) else str(match[0])
+                value = value.strip()
+                if value and 4 <= len(value) <= 200 and value not in identifiers:
+                    identifiers.append(value)
+        if message.role == "user":
+            line = text[:300]
+            if any(k in line for k in ("要", "必须", "不要", "不能", "应该", "要求")):
+                if line not in constraints:
+                    constraints.append(line)
+            elif line not in asks:
+                asks.append(line)
+        elif message.role == "assistant" and ("可能" in text or "不确定" in text or "猜测" in text):
+            unverified.append(text[:200])
+
+    def section(items: list[str], limit: int = 800) -> str:
+        if not items:
+            return "(none)"
+        joined = "\n".join(f"- {item}" for item in items)
+        return joined[:limit]
+
+    result = (
+        "## 目标\n(none)\n"
+        f"## 待办请求\n{section(asks)}\n"
+        "## 进行中\n(none)\n"
+        "## 下一步\n(none)\n"
+        "## 已完成\n(none)\n"
+        "## 已定决策\n(none)\n"
+        f"## 约束与偏好\n{section(constraints)}\n"
+        f"## 精确标识符\n{section(identifiers, 2000)}\n"
+        f"## 未核实内容\n{section(unverified)}\n"
+    )
+    return result[:max_chars]
+
+
 class ContextGuard:
 
 
@@ -152,18 +262,39 @@ class ContextGuard:
     
     def usage_ratio(self, memory: MemoryManager, token_limit: int) -> float:
 
+
+
+
+
+
+
+
+
+
+
+
         if token_limit <= 0:
             return 0.0
-        return memory.context_tokens() / token_limit
+        return memory.estimated_tokens() / token_limit
 
     def should_compress(self, memory: MemoryManager, token_limit: int) -> bool:
 
+
+
+
+
+
         if token_limit <= 0:
             return False
-        if self.usage_ratio(memory, token_limit) < self.policy.compress_threshold:
-            return False
         start, end = memory.compressible_range(keep_recent=self.policy.keep_recent)
-        return end > start
+        if end <= start:
+            return False
+        used = MemoryManager._estimate_tokens(memory.messages[start:end])
+        
+        
+        openclaw_limit = min(token_limit * 0.85, token_limit - self.policy.reserve_tokens)
+        effective_limit = min(token_limit * self.policy.compress_threshold, openclaw_limit)
+        return used >= effective_limit
 
     def check(self, memory: MemoryManager, token_limit: int) -> None:
 
@@ -202,17 +333,39 @@ class ContextGuard:
             return False
 
         target = memory.messages[start:end]
+        
+        
+        fallback_used = False
         try:
             summary = await self._summarize(llm, target, token_limit=token_limit)
+        except TimeoutError:
+            logger.warning(
+                "上下文压缩超时（单次上限 %.0fs），改用确定性摘要兜底",
+                self.SUMMARIZE_CALL_TIMEOUT,
+            )
+            summary = deterministic_checkpoint(target)
+            fallback_used = True
         except LLMError as exc:
-            logger.warning("上下文压缩失败，回落到裁剪: %s", exc)
-            return False
+            logger.warning("上下文压缩失败（%s），改用确定性摘要兜底", exc)
+            summary = deterministic_checkpoint(target)
+            fallback_used = True
         except Exception as exc:  
-            logger.warning("上下文压缩出现意外错误，回落到裁剪: %s", exc)
-            return False
+            logger.warning("上下文压缩意外错误（%s），改用确定性摘要兜底", exc)
+            summary = deterministic_checkpoint(target)
+            fallback_used = True
 
         if not summary:
+            
             return False
+        if fallback_used:
+            
+            memory.set_summary(summary, end)
+            logger.info(
+                "上下文已用确定性摘要压缩：%s 条 -> %s 字（无需模型）",
+                end - start,
+                len(summary),
+            )
+            return True
 
         
         
@@ -261,9 +414,25 @@ class ContextGuard:
 
         if not partials:
             return ""
-        if len(partials) == 1:
-            return partials[0]
-        return await self._safe_merge(llm, partials)
+        result = partials[0] if len(partials) == 1 else await self._safe_merge(llm, partials)
+
+        
+        
+        hard_chars = int(CHECKPOINT_BUDGET_TOKENS / 0.5 * CHECKPOINT_REWRITE_RATIO)
+        if len(result) > hard_chars:
+            logger.warning(
+                "checkpoint 超预算（%s 字符 > %s），按 OpenClaw 规则重写一次",
+                len(result),
+                hard_chars,
+            )
+            retry = await self._call(
+                llm,
+                _SUMMARIZE_SYSTEM,
+                result[:hard_chars] + "\n\n上面的摘要超过预算，请压缩到预算内重写，保留九段结构与所有精确标识符。",
+            )
+            if retry:
+                result = retry
+        return result
 
     async def _safe_merge(self, llm: BaseLLM, partials: list[str]) -> str:
 
@@ -274,9 +443,17 @@ class ContextGuard:
             logger.warning("摘要合并失败，改为直接拼接: %s", exc)
             return "\n".join(partials)
 
+    
+    
+    
+    SUMMARIZE_CALL_TIMEOUT = 300.0
+
     @staticmethod
     async def _call(llm: BaseLLM, system: str, payload: str) -> str:
-        response = await llm.chat(
+        import asyncio as _asyncio
+
+        response = await _asyncio.wait_for(
+            llm.chat(
             [
                 Message(role="system", content=system),
                 Message(role="user", content=payload),
@@ -284,6 +461,8 @@ class ContextGuard:
             None,
             
             temperature=0.2,
+            ),
+            ContextGuard.SUMMARIZE_CALL_TIMEOUT,
         )
         return (response.content or "").strip()
 

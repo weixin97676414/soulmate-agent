@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 from collections.abc import AsyncIterator
@@ -313,6 +314,18 @@ class OpenAICompatAdapter(BaseLLM):
         
         
         snippet = redact(body[:500])
+        
+        
+        if status == 400 and (
+            "not ready" in body.lower()
+            or "model is loading" in body.lower()
+            or "model not loaded" in body.lower()
+        ):
+            raise LLMError(
+                "本地模型还没就绪（模型服务返回 400: model not ready）。"
+                "请到模型服务商界面确认模型已加载完成、状态为“就绪”后再重试；"
+                "如果刚切换过模型，等它加载完再发消息。"
+            )
         if status in (401, 403):
             raise LLMAuthError(f"模型鉴权失败（HTTP {status}），请检查 API Key。{snippet}")
         if status == 429:
@@ -428,6 +441,39 @@ class OpenAICompatAdapter(BaseLLM):
             usage: dict[str, Any] = {}
             finish_reason = ""
 
+            
+            
+            
+            
+            
+            
+            
+            
+            first_chunk_seen = asyncio.Event()
+            
+            
+            current_task = asyncio.current_task()
+
+            async def _first_chunk_watchdog(
+                seen: asyncio.Event = first_chunk_seen,
+                owner: asyncio.Task | None = current_task,
+                
+                
+                budget: float = self.timeout,
+            ) -> None:
+                try:
+                    await asyncio.wait_for(seen.wait(), timeout=budget)
+                except TimeoutError:
+                    logger.warning(
+                        "模型 %s 连上后 %.0fs 未返回首个数据帧，主动断开",
+                        self.model_name,
+                        budget,
+                    )
+                    if owner is not None:
+                        owner.cancel()
+
+            watchdog = asyncio.create_task(_first_chunk_watchdog())
+
             try:
                 async with self._client.stream("POST", "/chat/completions", json=payload) as resp:
                     if resp.status_code in _RETRYABLE_STATUS and attempt < self.max_retries:
@@ -446,6 +492,7 @@ class OpenAICompatAdapter(BaseLLM):
                     async for line in resp.aiter_lines():
                         if not line or not line.startswith("data:"):
                             continue
+                        first_chunk_seen.set()  
                         data = line[5:].strip()
                         if data == "[DONE]":
                             break
@@ -496,10 +543,24 @@ class OpenAICompatAdapter(BaseLLM):
                         if text or reasoning:
                             yield StreamChunk(delta=text, reasoning_delta=reasoning)
 
+            except asyncio.CancelledError as exc:
+                
+                
+                if not first_chunk_seen.is_set():
+                    raise LLMTimeoutError(
+                        f"模型连上后 {self.timeout:.0f}s 未返回首个数据帧"
+                    ) from exc
+                raise
             except httpx.TimeoutException as exc:
                 raise LLMTimeoutError(f"模型流式调用超时（{self.timeout}s）") from exc
             except httpx.HTTPError as exc:
                 raise LLMError(f"模型流式调用网络异常: {exc}") from exc
+            finally:
+                
+                if not watchdog.done():
+                    watchdog.cancel()
+                with contextlib.suppress(asyncio.CancelledError, Exception):
+                    await watchdog
 
             
             

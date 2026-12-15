@@ -486,8 +486,15 @@ async def chat(payload: ChatRequest, request: Request) -> StreamingResponse:
 
     
     async def produce() -> None:
+        
+        
+        logger.info("produce 启动 session=%s", session.id)
+        first_event = True
         try:
             async for event in agent.run_stream(user_text, images=image_parts):
+                if first_event:
+                    logger.info("produce 收到首个事件 session=%s type=%s", session.id, event.type)
+                    first_event = False
                 if event.type == "done":
                     run_stats["iterations"] = int(event.data.get("iterations") or 0)
                 elif event.type == "delta":

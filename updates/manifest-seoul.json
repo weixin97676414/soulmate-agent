@@ -1,10 +1,10 @@
 {
-  "version": "1.0.4",
-  "min_from": "1.0.4",
+  "version": "1.0.5",
+  "min_from": "1.0.5",
   "line": "seoul",
-  "generated_at": "2026-11-21T17:26:57.072Z",
+  "generated_at": "2026-12-15T21:55:18.784Z",
   "base_url": "https://raw.githubusercontent.com/weixin97676414/soulmate-agent/main/updates",
-  "full_package": "https://github.com/weixin97676414/soulmate-agent/releases/download/v1.0.4/Soulmate-Agent-Setup-1.0.4.exe",
+  "full_package": "https://github.com/weixin97676414/soulmate-agent/releases/download/v1.0.5/Soulmate-Agent-Setup-1.0.5.exe",
   "files": [
     {
       "target": "core",
@@ -9836,15 +9836,15 @@
     },
     {
       "target": "renderer",
-      "path": "assets/index-B9Z-CZ2n.css",
-      "size": 235012,
-      "sha256": "3fe3de1b1240321a6a7b0159bdf2d5b22b007f3cf39450144378d45894358761"
+      "path": "assets/index-D1DPI4jg.css",
+      "size": 225020,
+      "sha256": "fd4934c8c105ba985705c4df1e00f3c767a8ab1651e6bebc55d0e23b52576459"
     },
     {
       "target": "renderer",
-      "path": "assets/index-BA5tNtcK.js",
-      "size": 1422359,
-      "sha256": "c07f4f2014075346a3d585320107ca461d84fd8567b62627f6c5ebae1f6ce3d0"
+      "path": "assets/index-DTsq6u87.js",
+      "size": 1424820,
+      "sha256": "5c482f6d3342f91a81b27319c6a184211cd7276a47d96d325f185d80ef445121"
     },
     {
       "target": "renderer",
@@ -9856,7 +9856,7 @@
       "target": "renderer",
       "path": "index.html",
       "size": 1803,
-      "sha256": "941087f531e316f07695d7caa2f5dc189eafdee319281f3d9f209c8177363adf"
+      "sha256": "19baf8369845e36481e08f9485f08294820579a994e74edd494445543aebe80a"
     }
   ]
 }

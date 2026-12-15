@@ -1,6 +1,13 @@
 import { create } from 'zustand'
 
-import { BUILTIN_AVATARS, CUSTOM_AVATARS, pickAvatar } from '@/services/avatarPack'
+import {
+  BUILTIN_AVATARS,
+  CUSTOM_AVATARS,
+  avatarTokenForUrl,
+  normalizeStoredAvatar,
+  pickAvatar,
+  resolveAvatar,
+} from '@/services/avatarPack'
 import { useAppStore } from '@/stores/appStore'
 import type { AssistantProfile } from '@/types'
 
@@ -62,6 +69,9 @@ interface AssistantState {
 
   load: () => Promise<void>
   setActive: (id: string | null) => void
+  
+  onActiveChanged: ((profile: AssistantProfile | null) => void) | null
+  setOnActiveChanged: (cb: ((profile: AssistantProfile | null) => void) | null) => void
   preview: (id: string, changes: Partial<AssistantProfile>) => void
   save: (profile: AssistantProfile) => Promise<void>
   remove: (id: string) => Promise<void>
@@ -101,14 +111,7 @@ async function assignMissingAvatars(assistants: AssistantProfile[]): Promise<voi
   const api = useAppStore.getState().api
   if (!api || CUSTOM_AVATARS.length === 0) return
 
-  const used = new Set(assistants.map((item) => item.avatar).filter(Boolean))
-  const pending = assistants.filter((item) => !item.avatar && !BUILTIN_AVATARS[item.id])
-  if (pending.length === 0) return
-
-  for (const profile of pending) {
-    const avatar = pickAvatar(used, profile.id)
-    if (!avatar) return
-    used.add(avatar)
+  const writeAvatar = async (profile: AssistantProfile, avatar: string): Promise<void> => {
     try {
       await api.updateAssistant(profile.id, { ...profile, avatar })
       
@@ -121,6 +124,34 @@ async function assignMissingAvatars(assistants: AssistantProfile[]): Promise<voi
       
     }
   }
+
+  
+  
+  
+  const normalized: AssistantProfile[] = []
+  for (const item of assistants) {
+    if (!item.avatar) {
+      normalized.push(item)
+      continue
+    }
+    const stored = normalizeStoredAvatar(item.avatar, 'custom')
+    if (stored !== item.avatar) await writeAvatar(item, stored)
+    normalized.push(stored === item.avatar ? item : { ...item, avatar: stored })
+  }
+
+  
+  const used = new Set(normalized.map((item) => resolveAvatar(item)).filter(Boolean))
+  const pending = normalized.filter((item) => !item.avatar && !BUILTIN_AVATARS[item.id])
+  if (pending.length === 0) return
+
+  for (const profile of pending) {
+    const pickedUrl = pickAvatar(used, profile.id)
+    if (!pickedUrl) return
+    used.add(pickedUrl)
+    
+    const avatar = avatarTokenForUrl(pickedUrl, 'custom') || pickedUrl
+    await writeAvatar(profile, avatar)
+  }
 }
 
 export const useAssistantStore = create<AssistantState>((set, get) => ({
@@ -132,6 +163,8 @@ export const useAssistantStore = create<AssistantState>((set, get) => ({
   picked: false,
   loading: false,
   editRequestId: '',
+  onActiveChanged: null,
+  setOnActiveChanged: (cb) => set({ onActiveChanged: cb }),
   newRequest: false,
 
   openEditor: (id) => set({ editRequestId: id }),
@@ -166,7 +199,19 @@ export const useAssistantStore = create<AssistantState>((set, get) => ({
 
   
   
-  setActive: (id) => set({ activeId: id, picked: true }),
+  setActive: (id) => {
+    set({ activeId: id, picked: true })
+    
+    
+    
+    
+    
+    
+    
+    
+    const profile = id ? get().assistants.find((item) => item.id === id) : null
+    useAssistantStore.getState().onActiveChanged?.(profile ?? null)
+  },
 
   
 
@@ -195,6 +240,11 @@ export const useAssistantStore = create<AssistantState>((set, get) => ({
       await api.createAssistant(profile)
     }
     await get().load()
+    
+    
+    if (get().activeId === profile.id) {
+      get().onActiveChanged?.(profile)
+    }
   },
 
   remove: async (id) => {

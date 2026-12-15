@@ -68,15 +68,18 @@ const isMac = process.platform === 'darwin'
 const LINES = {
   cn: {
     baseUrl: 'https://china.xinjianxue.com/updates',
-    fullPackage: isMac
-      ? 'https://china.xinjianxue.com/download/mac/Soulmate-Agent-1.0.4.dmg'
-      : 'https://china.xinjianxue.com/download/win/Soulmate-Agent-Setup-1.0.4.exe',
+    
+    fullPackage: (version: string) =>
+      isMac
+        ? `https://china.xinjianxue.com/download/mac/Soulmate-Agent-${version}.dmg`
+        : `https://china.xinjianxue.com/download/win/Soulmate-Agent-Setup-${version}.exe`,
   },
   seoul: {
     baseUrl: 'https://raw.githubusercontent.com/weixin97676414/soulmate-agent/main/updates',
-    fullPackage: isMac
-      ? 'https://github.com/weixin97676414/soulmate-agent/releases/download/v1.0.4/Soulmate-Agent-1.0.4.dmg'
-      : 'https://github.com/weixin97676414/soulmate-agent/releases/download/v1.0.4/Soulmate-Agent-Setup-1.0.4.exe',
+    fullPackage: (version: string) =>
+      isMac
+        ? `https://github.com/weixin97676414/soulmate-agent/releases/download/v${version}/Soulmate-Agent-${version}.dmg`
+        : `https://github.com/weixin97676414/soulmate-agent/releases/download/v${version}/Soulmate-Agent-Setup-${version}.exe`,
   },
 } as const
 
@@ -227,7 +230,7 @@ function setLine(next: string): void {
 
 
 function fullPackageUrl(): string {
-  return latestFullPackage || LINES[line].fullPackage
+  return latestFullPackage || LINES[line].fullPackage(app.getVersion())
 }
 
 function fileSha256(file: string): string {

@@ -1,15 +1,15 @@
 
-88 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.8
-88 INFO: Python: 3.14.0
-111 INFO: Platform: Windows-11-10.0.26300-SP0
-111 INFO: Python environment: D:\win版客户端开发\Soulmate Agent 开源代码\core\.venv
-114 INFO: Removing temporary files and cleaning cache in C:\Users\l'y\AppData\Local\pyinstaller
-723 WARNING: Failed to collect submodules for 'chromadb.server.fastapi' because importing 'chromadb.server.fastapi' raised: ModuleNotFoundError: No module named 'opentelemetry.instrumentation'
-195 WARNING: Failed to collect submodules for 'onnxruntime.quantization' because importing 'onnxruntime.quantization' raised: ModuleNotFoundError: No module named 'onnx'
-16838 INFO: Module search paths (PYTHONPATH):
+183 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.8
+183 INFO: Python: 3.14.0
+206 INFO: Platform: Windows-11-10.0.26300-SP0
+206 INFO: Python environment: D:\win版客户端开发\Soulmate Agent 开源代码\core\.venv
+210 INFO: Removing temporary files and cleaning cache in C:\Users\l'y\AppData\Local\pyinstaller
+1139 WARNING: Failed to collect submodules for 'chromadb.server.fastapi' because importing 'chromadb.server.fastapi' raised: ModuleNotFoundError: No module named 'opentelemetry.instrumentation'
+344 WARNING: Failed to collect submodules for 'onnxruntime.quantization' because importing 'onnxruntime.quantization' raised: ModuleNotFoundError: No module named 'onnx'
+25876 INFO: Module search paths (PYTHONPATH):
 ['D:\\win版客户端开发\\Soulmate Agent 开源代码\\core',
  "C:\\Users\\l'y\\AppData\\Local\\Programs\\CodeBuddy "
- 'CN\\resources\\app\\extensions\\genie\\out\\vendor\\shim',
+ 'CN\\resources\\app\\extensions\\genie\\harness\\node_modules\\@tencent-ai\\agent-harness-win32-x64\\bin\\vendor\\sandbox-center-runtime-kit\\shim',
  'C:\\Python314\\python314.zip',
  'C:\\Python314\\DLLs',
  'C:\\Python314\\Lib',
@@ -24,424 +24,424 @@
  'C:\\Python314\\Lib\\site-packages',
  'D:\\win版客户端开发\\Soulmate Agent 开源代码\\core\\build',
  'D:\\win版客户端开发\\Soulmate Agent 开源代码\\core\\src']
-17311 INFO: Appending 'binaries' from .spec
-17311 INFO: Appending 'datas' from .spec
-17381 INFO: checking Analysis
-17381 INFO: Building Analysis because Analysis-00.toc is non existent
-17381 INFO: Looking for Python shared library...
-17381 INFO: Using Python shared library: C:\Python314\python314.dll
-17381 INFO: Running Analysis Analysis-00.toc
-17382 INFO: Target bytecode optimization level: 0
-17382 INFO: Initializing module dependency graph...
-17382 INFO: Initializing module graph hook caches...
-17391 INFO: Analyzing modules for base_library.zip ...
-18501 INFO: Processing standard module hook 'hook-encodings.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-18783 INFO: Processing standard module hook 'hook-pickle.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-19095 INFO: Processing standard module hook 'hook-math.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-19202 INFO: Processing standard module hook 'hook-difflib.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-19211 INFO: Processing standard module hook 'hook-heapq.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-21211 INFO: Caching module dependency graph...
-21237 INFO: Analyzing D:\win版客户端开发\Soulmate Agent 开源代码\core\build\entry.py
-21266 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-21340 INFO: Processing standard module hook 'hook-xml.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-21570 INFO: Processing standard module hook 'hook-_ctypes.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-22139 INFO: Processing standard module hook 'hook-platform.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-22243 INFO: Processing standard module hook 'hook-pydantic.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-22507 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-22507 INFO: SetuptoolsInfo: initializing cached setuptools info...
-23222 INFO: Processing standard module hook 'hook-rich.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-23820 INFO: Processing standard module hook 'hook-pygments.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-25401 INFO: Processing standard module hook 'hook-sysconfig.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-25475 INFO: Processing standard module hook 'hook-webbrowser.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-25798 INFO: Processing standard module hook 'hook-zoneinfo.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-26290 INFO: Processing standard module hook 'hook-certifi.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-26307 INFO: Processing standard module hook 'hook-anyio.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-28052 INFO: Processing standard module hook 'hook-dns.rdata.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-28876 INFO: Processing standard module hook 'hook-pythoncom.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-28983 INFO: Processing standard module hook 'hook-pywintypes.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-30541 INFO: Processing standard module hook 'hook-opentelemetry.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-31012 INFO: Processing standard module hook 'hook-uvicorn.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-31622 INFO: Processing standard module hook 'hook-websockets.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-32333 INFO: Processing standard module hook 'hook-urllib3.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-32583 INFO: Processing standard module hook 'hook-charset_normalizer.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-32686 INFO: Processing standard module hook 'hook-cryptography.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-33912 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
-34663 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-34663 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
-34668 INFO: Processing standard module hook 'hook-setuptools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-34679 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-34702 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-34703 INFO: Setuptools: 'jaraco' appears to be a partial setuptools-vendored copy - extending search paths to ["C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\jaraco", "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\setuptools\\_vendor\\jaraco"]!
-34703 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-34712 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-34865 INFO: Processing standard module hook 'hook-_osx_support.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-34877 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-35125 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-35125 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
-35134 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-35135 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-35136 INFO: Processing standard module hook 'hook-importlib_resources.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-35161 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-35161 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
-35177 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-35583 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-35584 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
-36037 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-36037 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
-36485 INFO: Processing standard module hook 'hook-jsonschema.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-36596 INFO: Processing standard module hook 'hook-jsonschema_specifications.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-36881 INFO: Processing standard module hook 'hook-sqlite3.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-37565 INFO: Processing standard module hook 'hook-numpy.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-39476 INFO: Processing standard module hook 'hook-pypinyin.py' from 'D:\\win版客户端开发\\Soulmate Agent 开源代码\\core\\.venv\\Lib\\site-packages\\pypinyin\\__pyinstaller'
-39622 INFO: Processing standard module hook 'hook-onnxruntime.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-39696 INFO: Processing pre-safe-import-module hook 'hook-tensorflow.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module"
-40114 INFO: Processing standard module hook 'hook-Crypto.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-40764 INFO: Processing standard module hook 'hook-pycparser.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-69931 INFO: Processing standard module hook 'hook-orjson.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-70461 INFO: Processing standard module hook 'hook-grpc.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-71830 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-71881 INFO: Processing standard module hook 'hook-playwright.async_api.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\__pyinstaller"
-72787 INFO: Processing standard module hook 'hook-openpyxl.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-72844 INFO: Processing standard module hook 'hook-lxml.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-73101 INFO: Processing standard module hook 'hook-lxml.etree.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-73470 INFO: Processing standard module hook 'hook-PIL.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-73562 INFO: Processing standard module hook 'hook-PIL.Image.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-73939 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-74459 INFO: Processing standard module hook 'hook-docx.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-75547 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-78095 INFO: Analyzing hidden import 'my_agent.agent.prompts'
-78096 INFO: Analyzing hidden import 'my_agent.assistants.market'
-78102 INFO: Analyzing hidden import 'my_agent.llm.tls'
-78103 INFO: Analyzing hidden import 'my_agent.security.secret_ref'
-78105 INFO: Analyzing hidden import 'my_agent.skill.builtin._deps'
-78106 INFO: Analyzing hidden import 'my_agent.skill.builtin.ai_thinking_mode'
-78107 INFO: Analyzing hidden import 'my_agent.skill.builtin.archive'
-78116 INFO: Analyzing hidden import 'my_agent.skill.builtin.ask_choice'
-78119 INFO: Analyzing hidden import 'my_agent.skill.builtin.browser'
-78126 INFO: Analyzing hidden import 'my_agent.skill.builtin.buddy_tools'
-78129 INFO: Analyzing hidden import 'my_agent.skill.builtin.calendar'
-78153 INFO: Analyzing hidden import 'my_agent.skill.builtin.clipboard'
-78183 INFO: Analyzing hidden import 'my_agent.skill.builtin.command'
-78189 INFO: Analyzing hidden import 'my_agent.skill.builtin.computer'
-78199 INFO: Analyzing hidden import 'my_agent.skill.builtin.content_skills'
-78202 INFO: Analyzing hidden import 'my_agent.skill.builtin.doc_convert'
-78221 INFO: Analyzing hidden import 'my_agent.skill.builtin.domain_skills'
-78225 INFO: Analyzing hidden import 'my_agent.skill.builtin.file_tools'
-78229 INFO: Analyzing hidden import 'my_agent.skill.builtin.geo_lookup'
-78251 INFO: Analyzing hidden import 'my_agent.skill.builtin.history_search'
-78253 INFO: Analyzing hidden import 'my_agent.skill.builtin.http_tools'
-78262 INFO: Analyzing hidden import 'my_agent.skill.builtin.knowledge'
-78266 INFO: Analyzing hidden import 'my_agent.skill.builtin.office'
-78308 INFO: Analyzing hidden import 'my_agent.skill.builtin.orchestrate'
-78342 INFO: Analyzing hidden import 'my_agent.skill.builtin.output_read'
-78345 INFO: Analyzing hidden import 'my_agent.skill.builtin.plan_tools'
-78346 INFO: Analyzing hidden import 'my_agent.skill.builtin.profile_tools'
-78348 INFO: Analyzing hidden import 'my_agent.skill.builtin.request_secret'
-78352 INFO: Analyzing hidden import 'my_agent.skill.builtin.self_growth'
-78354 INFO: Analyzing hidden import 'my_agent.skill.builtin.self_persona'
-78359 INFO: Analyzing hidden import 'my_agent.skill.builtin.svg_tools'
-78362 INFO: Analyzing hidden import 'my_agent.skill.builtin.system'
-78367 INFO: Analyzing hidden import 'my_agent.skill.builtin.system_control'
-78408 INFO: Analyzing hidden import 'my_agent.skill.builtin.task_tools'
-78415 INFO: Analyzing hidden import 'my_agent.skill.builtin.xjx_charts'
-78426 INFO: Analyzing hidden import 'uvicorn.__main__'
-78427 INFO: Analyzing hidden import 'uvicorn.lifespan'
-78427 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
-78428 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
-78433 INFO: Analyzing hidden import 'uvicorn.loops'
-78433 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
-78434 INFO: Analyzing hidden import 'uvicorn.loops.auto'
-78436 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
-78437 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
-78437 INFO: Analyzing hidden import 'uvicorn.workers'
-78442 INFO: Analyzing hidden import 'mcp.cli'
-78957 INFO: Analyzing hidden import 'mcp.client.__main__'
-78961 INFO: Analyzing hidden import 'mcp.client.auth'
-78995 INFO: Analyzing hidden import 'mcp.client.auth.extensions'
-78996 INFO: Analyzing hidden import 'mcp.client.auth.extensions.client_credentials'
-79082 INFO: Processing standard module hook 'hook-bcrypt.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-79113 INFO: Analyzing hidden import 'mcp.client.auth.extensions.identity_assertion'
-79120 INFO: Analyzing hidden import 'mcp.server.__main__'
-79122 INFO: Analyzing hidden import 'mcp.server.apps'
-79128 INFO: Analyzing hidden import 'mcp.server.fastmcp'
-79128 INFO: Analyzing hidden import 'mcp.shared.metadata_utils'
-79129 INFO: Analyzing hidden import 'openpyxl.compat.abc'
-79130 INFO: Analyzing hidden import 'openpyxl.compat.product'
-79131 INFO: Analyzing hidden import 'openpyxl.compat.singleton'
-79132 INFO: Analyzing hidden import 'openpyxl.descriptors.slots'
-79133 INFO: Analyzing hidden import 'openpyxl.packaging.interface'
-79134 INFO: Analyzing hidden import 'openpyxl.utils.dataframe'
-79137 INFO: Analyzing hidden import 'openpyxl.utils.inference'
-79138 INFO: Analyzing hidden import 'openpyxl.worksheet.cell_watch'
-79139 INFO: Analyzing hidden import 'openpyxl.worksheet.controls'
-79144 INFO: Analyzing hidden import 'openpyxl.worksheet.custom'
-79145 INFO: Analyzing hidden import 'openpyxl.worksheet.errors'
-79147 INFO: Analyzing hidden import 'openpyxl.worksheet.picture'
-79148 INFO: Analyzing hidden import 'openpyxl.worksheet.smart_tag'
-79150 INFO: Analyzing hidden import 'pypdf.annotations'
-79166 INFO: Analyzing hidden import 'anyio._backends._asyncio'
-79265 INFO: Analyzing hidden import 'playwright.__main__'
-79266 INFO: Analyzing hidden import 'playwright._impl.__pyinstaller'
-79267 INFO: Analyzing hidden import 'playwright._impl._path_utils'
-79268 INFO: Analyzing hidden import 'playwright._impl._sync_base'
-79274 INFO: Analyzing hidden import 'playwright.sync_api'
-79279 INFO: Processing standard module hook 'hook-playwright.sync_api.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\__pyinstaller"
-79630 INFO: Analyzing hidden import 'pyee.cls'
-79633 INFO: Analyzing hidden import 'pyee.executor'
-79635 INFO: Analyzing hidden import 'pyee.trio'
-79639 INFO: Analyzing hidden import 'pyee.twisted'
-79641 INFO: Analyzing hidden import 'pyee.uplift'
-79645 INFO: Analyzing hidden import 'chromadb.api.async_fastapi'
-79670 INFO: Analyzing hidden import 'chromadb.api.fastapi'
-79693 INFO: Analyzing hidden import 'chromadb.api.rust'
-79710 INFO: Analyzing hidden import 'chromadb.api.segment'
-79756 INFO: Analyzing hidden import 'chromadb.app'
-79812 INFO: Analyzing hidden import 'chromadb.auth.basic_authn'
-79816 INFO: Analyzing hidden import 'chromadb.auth.simple_rbac_authz'
-79819 INFO: Analyzing hidden import 'chromadb.cli'
-79819 INFO: Analyzing hidden import 'chromadb.cli.cli'
-79821 INFO: Analyzing hidden import 'chromadb.cli.utils'
-79823 INFO: Analyzing hidden import 'chromadb.db.base'
-80052 INFO: Analyzing hidden import 'chromadb.db.impl'
-80053 INFO: Analyzing hidden import 'chromadb.db.impl.sqlite'
-80135 INFO: Analyzing hidden import 'chromadb.migrations'
-80135 INFO: Analyzing hidden import 'chromadb.proto'
-80136 INFO: Analyzing hidden import 'chromadb.proto.convert'
-80156 INFO: Analyzing hidden import 'chromadb.proto.utils'
-80158 INFO: Analyzing hidden import 'chromadb.quota.simple_quota_enforcer'
-80161 INFO: Analyzing hidden import 'chromadb.rate_limit.simple_rate_limit'
-80163 INFO: Analyzing hidden import 'chromadb.segment.distributed'
-80166 INFO: Analyzing hidden import 'chromadb.segment.impl'
-80166 INFO: Analyzing hidden import 'chromadb.segment.impl.manager'
-80167 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.cache'
-80167 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.cache.cache'
-80173 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.distributed'
-80180 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.local'
-80231 INFO: Analyzing hidden import 'chromadb.telemetry.opentelemetry.grpc'
-80235 INFO: Analyzing hidden import 'chromadb.telemetry.product.posthog'
-80235 INFO: Analyzing hidden import 'chromadb.test'
-80236 INFO: Analyzing hidden import 'chromadb.test.client'
-80236 INFO: Analyzing hidden import 'chromadb.test.client.create_http_client_with_basic_auth'
-80237 INFO: Analyzing hidden import 'chromadb.test.client.test_cloud_client'
-80315 INFO: Analyzing hidden import 'chromadb.test.client.test_create_http_client'
-80316 INFO: Analyzing hidden import 'chromadb.test.client.test_database_tenant'
-80351 INFO: Analyzing hidden import 'chromadb.test.client.test_database_tenant_auth'
-80354 INFO: Analyzing hidden import 'chromadb.test.client.test_multiple_clients_concurrency'
-80356 INFO: Analyzing hidden import 'chromadb.test.test_api'
-80468 INFO: Analyzing hidden import 'chromadb.test.test_chroma'
-80472 INFO: Analyzing hidden import 'chromadb.test.test_cli'
-80603 INFO: Analyzing hidden import 'chromadb.test.test_client'
-80613 INFO: Analyzing hidden import 'chromadb.test.test_config'
-80620 INFO: Analyzing hidden import 'chromadb.test.test_multithreaded'
-80628 INFO: Analyzing hidden import 'chromadb.utils.batch_utils'
-80630 INFO: Analyzing hidden import 'chromadb.utils.data_loaders'
-80632 INFO: Analyzing hidden import 'chromadb.utils.delete_file'
-80634 INFO: Analyzing hidden import 'chromadb.utils.messageid'
-80635 INFO: Analyzing hidden import 'chromadb.utils.rendezvous_hash'
-80637 INFO: Analyzing hidden import 'chromadb.utils.results'
-80640 INFO: Analyzing hidden import 'chromadb.utils.statistics'
-80644 INFO: Analyzing hidden import 'onnxruntime.capi.convert_npz_to_onnx_adapter'
-80646 INFO: Analyzing hidden import 'onnxruntime.datasets'
-80647 INFO: Analyzing hidden import 'onnxruntime.tools'
-80652 INFO: Analyzing hidden import 'onnxruntime.tools.check_onnx_model_mobile_usability'
-80683 INFO: Analyzing hidden import 'onnxruntime.tools.convert_onnx_models_to_ort'
-80718 INFO: Analyzing hidden import 'onnxruntime.tools.make_dynamic_shape_fixed'
-80721 INFO: Analyzing hidden import 'onnxruntime.tools.offline_tuning'
-80727 INFO: Analyzing hidden import 'onnxruntime.tools.onnx_randomizer'
-80729 INFO: Analyzing hidden import 'onnxruntime.tools.onnxruntime_test'
-80734 INFO: Analyzing hidden import 'onnxruntime.tools.optimize_onnx_model'
-80735 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py'
-80736 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs'
-80737 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ArgType'
-80737 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ArgTypeAndIndex'
-80765 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Attribute'
-80774 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.AttributeType'
-80775 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Checkpoint'
-80780 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedKernelCreateInfos'
-80783 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedNodeIndexAndKernelDefHash'
-80786 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedSessionState'
-80789 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedSubGraphSessionState'
-80791 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Dimension'
-80793 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DimensionValue'
-80796 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DimensionValueType'
-80796 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.EdgeEnd'
-80798 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.FloatProperty'
-80800 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Graph'
-80809 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.InferenceSession'
-80812 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.IntProperty'
-80814 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.KernelTypeStrArgsEntry'
-80817 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.KernelTypeStrResolver'
-80819 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.MapType'
-80822 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Model'
-80828 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ModuleState'
-80832 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Node'
-80841 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.NodeEdge'
-80845 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.NodeType'
-80846 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.NodesToOptimizeIndices'
-80851 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.OpIdKernelTypeStrArgsEntry'
-80854 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.OperatorSetId'
-80856 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.OptimizerGroup'
-80859 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ParameterOptimizerState'
-80862 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.PropertyBag'
-80867 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.RuntimeOptimizationRecord'
-80870 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.RuntimeOptimizationRecordContainerEntry'
-80873 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.RuntimeOptimizations'
-80875 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.SequenceType'
-80877 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Shape'
-80879 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.SparseTensor'
-80883 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.StringProperty'
-80885 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.StringStringEntry'
-80888 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Tensor'
-80894 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TensorDataType'
-80894 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TensorTypeAndShape'
-80897 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TypeInfo'
-80899 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TypeInfoValue'
-80900 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ValueInfo'
-80902 INFO: Analyzing hidden import 'onnxruntime.tools.pytorch_export_contrib_ops'
-80906 INFO: Analyzing hidden import 'onnxruntime.tools.qdq_helpers'
-80907 INFO: Analyzing hidden import 'onnxruntime.tools.qdq_helpers.optimize_qdq_model'
-80908 INFO: Analyzing hidden import 'onnxruntime.tools.reduced_build_config_parser'
-80912 INFO: Analyzing hidden import 'onnxruntime.tools.remove_initializer_from_input'
-80913 INFO: Analyzing hidden import 'onnxruntime.tools.symbolic_shape_infer'
-81026 INFO: Analyzing hidden import 'onnxruntime.tools.update_onnx_opset'
-81028 INFO: Analyzing hidden import 'onnxruntime.transformers.affinity_helper'
-81029 INFO: Analyzing hidden import 'onnxruntime.transformers.benchmark'
-81160 INFO: Processing standard module hook 'hook-transformers.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+26591 INFO: Appending 'binaries' from .spec
+26591 INFO: Appending 'datas' from .spec
+26669 INFO: checking Analysis
+26669 INFO: Building Analysis because Analysis-00.toc is non existent
+26669 INFO: Looking for Python shared library...
+26669 INFO: Using Python shared library: C:\Python314\python314.dll
+26669 INFO: Running Analysis Analysis-00.toc
+26669 INFO: Target bytecode optimization level: 0
+26669 INFO: Initializing module dependency graph...
+26670 INFO: Initializing module graph hook caches...
+26787 INFO: Analyzing modules for base_library.zip ...
+27776 INFO: Processing standard module hook 'hook-encodings.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+28735 INFO: Processing standard module hook 'hook-math.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+29816 INFO: Processing standard module hook 'hook-difflib.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+29826 INFO: Processing standard module hook 'hook-heapq.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+29908 INFO: Processing standard module hook 'hook-pickle.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+31158 INFO: Caching module dependency graph...
+31186 INFO: Analyzing D:\win版客户端开发\Soulmate Agent 开源代码\core\build\entry.py
+31218 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+31299 INFO: Processing standard module hook 'hook-xml.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+31548 INFO: Processing standard module hook 'hook-_ctypes.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+32145 INFO: Processing standard module hook 'hook-platform.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+32252 INFO: Processing standard module hook 'hook-pydantic.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+32667 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+32669 INFO: SetuptoolsInfo: initializing cached setuptools info...
+33738 INFO: Processing standard module hook 'hook-rich.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+34518 INFO: Processing standard module hook 'hook-pygments.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+36695 INFO: Processing standard module hook 'hook-sysconfig.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+36779 INFO: Processing standard module hook 'hook-webbrowser.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+37133 INFO: Processing standard module hook 'hook-zoneinfo.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+37682 INFO: Processing standard module hook 'hook-certifi.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+37703 INFO: Processing standard module hook 'hook-anyio.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+39851 INFO: Processing standard module hook 'hook-dns.rdata.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+40917 INFO: Processing standard module hook 'hook-pythoncom.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+41104 INFO: Processing standard module hook 'hook-pywintypes.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+42847 INFO: Processing standard module hook 'hook-opentelemetry.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+43487 INFO: Processing standard module hook 'hook-uvicorn.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+44284 INFO: Processing standard module hook 'hook-websockets.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+45245 INFO: Processing standard module hook 'hook-urllib3.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+45526 INFO: Processing standard module hook 'hook-charset_normalizer.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+45639 INFO: Processing standard module hook 'hook-cryptography.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+47404 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+48282 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48283 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+48290 INFO: Processing standard module hook 'hook-setuptools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+48306 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48339 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48340 INFO: Setuptools: 'jaraco' appears to be a partial setuptools-vendored copy - extending search paths to ["C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\jaraco", "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\setuptools\\_vendor\\jaraco"]!
+48340 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48351 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48520 INFO: Processing standard module hook 'hook-_osx_support.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+48536 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48812 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48813 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+48823 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+48825 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48827 INFO: Processing standard module hook 'hook-importlib_resources.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+48861 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+48862 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+48881 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+49338 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+49339 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+49843 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+49844 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+50357 INFO: Processing standard module hook 'hook-jsonschema.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+50487 INFO: Processing standard module hook 'hook-jsonschema_specifications.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+50796 INFO: Processing standard module hook 'hook-sqlite3.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+51650 INFO: Processing standard module hook 'hook-numpy.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+53712 INFO: Processing standard module hook 'hook-pypinyin.py' from 'D:\\win版客户端开发\\Soulmate Agent 开源代码\\core\\.venv\\Lib\\site-packages\\pypinyin\\__pyinstaller'
+53864 INFO: Processing standard module hook 'hook-onnxruntime.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+53946 INFO: Processing pre-safe-import-module hook 'hook-tensorflow.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module"
+54400 INFO: Processing standard module hook 'hook-Crypto.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+55504 INFO: Processing standard module hook 'hook-pycparser.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+88105 INFO: Processing standard module hook 'hook-orjson.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+88706 INFO: Processing standard module hook 'hook-grpc.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+90236 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+90291 INFO: Processing standard module hook 'hook-playwright.async_api.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\__pyinstaller"
+91267 INFO: Processing standard module hook 'hook-openpyxl.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+91333 INFO: Processing standard module hook 'hook-lxml.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+91779 INFO: Processing standard module hook 'hook-lxml.etree.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+92233 INFO: Processing standard module hook 'hook-PIL.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+92330 INFO: Processing standard module hook 'hook-PIL.Image.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+92871 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+93485 INFO: Processing standard module hook 'hook-docx.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+94691 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+97528 INFO: Analyzing hidden import 'my_agent.agent.prompts'
+97529 INFO: Analyzing hidden import 'my_agent.assistants.market'
+97534 INFO: Analyzing hidden import 'my_agent.llm.tls'
+97535 INFO: Analyzing hidden import 'my_agent.security.secret_ref'
+97538 INFO: Analyzing hidden import 'my_agent.skill.builtin._deps'
+97539 INFO: Analyzing hidden import 'my_agent.skill.builtin.ai_thinking_mode'
+97540 INFO: Analyzing hidden import 'my_agent.skill.builtin.archive'
+97548 INFO: Analyzing hidden import 'my_agent.skill.builtin.ask_choice'
+97551 INFO: Analyzing hidden import 'my_agent.skill.builtin.browser'
+97558 INFO: Analyzing hidden import 'my_agent.skill.builtin.buddy_tools'
+97561 INFO: Analyzing hidden import 'my_agent.skill.builtin.calendar'
+97585 INFO: Analyzing hidden import 'my_agent.skill.builtin.clipboard'
+97615 INFO: Analyzing hidden import 'my_agent.skill.builtin.command'
+97621 INFO: Analyzing hidden import 'my_agent.skill.builtin.computer'
+97631 INFO: Analyzing hidden import 'my_agent.skill.builtin.content_skills'
+97634 INFO: Analyzing hidden import 'my_agent.skill.builtin.doc_convert'
+97653 INFO: Analyzing hidden import 'my_agent.skill.builtin.domain_skills'
+97657 INFO: Analyzing hidden import 'my_agent.skill.builtin.file_tools'
+97661 INFO: Analyzing hidden import 'my_agent.skill.builtin.geo_lookup'
+97682 INFO: Analyzing hidden import 'my_agent.skill.builtin.history_search'
+97685 INFO: Analyzing hidden import 'my_agent.skill.builtin.http_tools'
+97693 INFO: Analyzing hidden import 'my_agent.skill.builtin.knowledge'
+97698 INFO: Analyzing hidden import 'my_agent.skill.builtin.office'
+97740 INFO: Analyzing hidden import 'my_agent.skill.builtin.orchestrate'
+97774 INFO: Analyzing hidden import 'my_agent.skill.builtin.output_read'
+97776 INFO: Analyzing hidden import 'my_agent.skill.builtin.plan_tools'
+97778 INFO: Analyzing hidden import 'my_agent.skill.builtin.profile_tools'
+97780 INFO: Analyzing hidden import 'my_agent.skill.builtin.request_secret'
+97783 INFO: Analyzing hidden import 'my_agent.skill.builtin.self_growth'
+97784 INFO: Analyzing hidden import 'my_agent.skill.builtin.self_persona'
+97790 INFO: Analyzing hidden import 'my_agent.skill.builtin.svg_tools'
+97793 INFO: Analyzing hidden import 'my_agent.skill.builtin.system'
+97798 INFO: Analyzing hidden import 'my_agent.skill.builtin.system_control'
+97842 INFO: Analyzing hidden import 'my_agent.skill.builtin.task_tools'
+97849 INFO: Analyzing hidden import 'my_agent.skill.builtin.xjx_charts'
+97860 INFO: Analyzing hidden import 'uvicorn.__main__'
+97861 INFO: Analyzing hidden import 'uvicorn.lifespan'
+97861 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
+97863 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+97868 INFO: Analyzing hidden import 'uvicorn.loops'
+97869 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+97871 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+97873 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+97875 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+97876 INFO: Analyzing hidden import 'uvicorn.workers'
+97882 INFO: Analyzing hidden import 'mcp.cli'
+98456 INFO: Analyzing hidden import 'mcp.client.__main__'
+98461 INFO: Analyzing hidden import 'mcp.client.auth'
+98498 INFO: Analyzing hidden import 'mcp.client.auth.extensions'
+98499 INFO: Analyzing hidden import 'mcp.client.auth.extensions.client_credentials'
+98599 INFO: Processing standard module hook 'hook-bcrypt.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+98635 INFO: Analyzing hidden import 'mcp.client.auth.extensions.identity_assertion'
+98644 INFO: Analyzing hidden import 'mcp.server.__main__'
+98646 INFO: Analyzing hidden import 'mcp.server.apps'
+98653 INFO: Analyzing hidden import 'mcp.server.fastmcp'
+98655 INFO: Analyzing hidden import 'mcp.shared.metadata_utils'
+98657 INFO: Analyzing hidden import 'openpyxl.compat.abc'
+98658 INFO: Analyzing hidden import 'openpyxl.compat.product'
+98659 INFO: Analyzing hidden import 'openpyxl.compat.singleton'
+98661 INFO: Analyzing hidden import 'openpyxl.descriptors.slots'
+98663 INFO: Analyzing hidden import 'openpyxl.packaging.interface'
+98664 INFO: Analyzing hidden import 'openpyxl.utils.dataframe'
+98667 INFO: Analyzing hidden import 'openpyxl.utils.inference'
+98669 INFO: Analyzing hidden import 'openpyxl.worksheet.cell_watch'
+98671 INFO: Analyzing hidden import 'openpyxl.worksheet.controls'
+98678 INFO: Analyzing hidden import 'openpyxl.worksheet.custom'
+98679 INFO: Analyzing hidden import 'openpyxl.worksheet.errors'
+98682 INFO: Analyzing hidden import 'openpyxl.worksheet.picture'
+98683 INFO: Analyzing hidden import 'openpyxl.worksheet.smart_tag'
+98686 INFO: Analyzing hidden import 'pypdf.annotations'
+98705 INFO: Analyzing hidden import 'anyio._backends._asyncio'
+98809 INFO: Analyzing hidden import 'playwright.__main__'
+98811 INFO: Analyzing hidden import 'playwright._impl.__pyinstaller'
+98812 INFO: Analyzing hidden import 'playwright._impl._path_utils'
+98814 INFO: Analyzing hidden import 'playwright._impl._sync_base'
+98820 INFO: Analyzing hidden import 'playwright.sync_api'
+98826 INFO: Processing standard module hook 'hook-playwright.sync_api.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\playwright\\_impl\\__pyinstaller"
+99192 INFO: Analyzing hidden import 'pyee.cls'
+99196 INFO: Analyzing hidden import 'pyee.executor'
+99199 INFO: Analyzing hidden import 'pyee.trio'
+99203 INFO: Analyzing hidden import 'pyee.twisted'
+99207 INFO: Analyzing hidden import 'pyee.uplift'
+99211 INFO: Analyzing hidden import 'chromadb.api.async_fastapi'
+99239 INFO: Analyzing hidden import 'chromadb.api.fastapi'
+99267 INFO: Analyzing hidden import 'chromadb.api.rust'
+99286 INFO: Analyzing hidden import 'chromadb.api.segment'
+99338 INFO: Analyzing hidden import 'chromadb.app'
+99398 INFO: Analyzing hidden import 'chromadb.auth.basic_authn'
+99403 INFO: Analyzing hidden import 'chromadb.auth.simple_rbac_authz'
+99406 INFO: Analyzing hidden import 'chromadb.cli'
+99407 INFO: Analyzing hidden import 'chromadb.cli.cli'
+99409 INFO: Analyzing hidden import 'chromadb.cli.utils'
+99412 INFO: Analyzing hidden import 'chromadb.db.base'
+99660 INFO: Analyzing hidden import 'chromadb.db.impl'
+99661 INFO: Analyzing hidden import 'chromadb.db.impl.sqlite'
+99747 INFO: Analyzing hidden import 'chromadb.migrations'
+99748 INFO: Analyzing hidden import 'chromadb.proto'
+99749 INFO: Analyzing hidden import 'chromadb.proto.convert'
+99771 INFO: Analyzing hidden import 'chromadb.proto.utils'
+99774 INFO: Analyzing hidden import 'chromadb.quota.simple_quota_enforcer'
+99777 INFO: Analyzing hidden import 'chromadb.rate_limit.simple_rate_limit'
+99780 INFO: Analyzing hidden import 'chromadb.segment.distributed'
+99784 INFO: Analyzing hidden import 'chromadb.segment.impl'
+99784 INFO: Analyzing hidden import 'chromadb.segment.impl.manager'
+99785 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.cache'
+99786 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.cache.cache'
+99792 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.distributed'
+99802 INFO: Analyzing hidden import 'chromadb.segment.impl.manager.local'
+99860 INFO: Analyzing hidden import 'chromadb.telemetry.opentelemetry.grpc'
+99865 INFO: Analyzing hidden import 'chromadb.telemetry.product.posthog'
+99866 INFO: Analyzing hidden import 'chromadb.test'
+99867 INFO: Analyzing hidden import 'chromadb.test.client'
+99868 INFO: Analyzing hidden import 'chromadb.test.client.create_http_client_with_basic_auth'
+99869 INFO: Analyzing hidden import 'chromadb.test.client.test_cloud_client'
+99950 INFO: Analyzing hidden import 'chromadb.test.client.test_create_http_client'
+99952 INFO: Analyzing hidden import 'chromadb.test.client.test_database_tenant'
+99990 INFO: Analyzing hidden import 'chromadb.test.client.test_database_tenant_auth'
+99993 INFO: Analyzing hidden import 'chromadb.test.client.test_multiple_clients_concurrency'
+99996 INFO: Analyzing hidden import 'chromadb.test.test_api'
+100110 INFO: Analyzing hidden import 'chromadb.test.test_chroma'
+100116 INFO: Analyzing hidden import 'chromadb.test.test_cli'
+100254 INFO: Analyzing hidden import 'chromadb.test.test_client'
+100264 INFO: Analyzing hidden import 'chromadb.test.test_config'
+100274 INFO: Analyzing hidden import 'chromadb.test.test_multithreaded'
+100283 INFO: Analyzing hidden import 'chromadb.utils.batch_utils'
+100285 INFO: Analyzing hidden import 'chromadb.utils.data_loaders'
+100288 INFO: Analyzing hidden import 'chromadb.utils.delete_file'
+100291 INFO: Analyzing hidden import 'chromadb.utils.messageid'
+100292 INFO: Analyzing hidden import 'chromadb.utils.rendezvous_hash'
+100295 INFO: Analyzing hidden import 'chromadb.utils.results'
+100299 INFO: Analyzing hidden import 'chromadb.utils.statistics'
+100303 INFO: Analyzing hidden import 'onnxruntime.capi.convert_npz_to_onnx_adapter'
+100306 INFO: Analyzing hidden import 'onnxruntime.datasets'
+100308 INFO: Analyzing hidden import 'onnxruntime.tools'
+100313 INFO: Analyzing hidden import 'onnxruntime.tools.check_onnx_model_mobile_usability'
+100345 INFO: Analyzing hidden import 'onnxruntime.tools.convert_onnx_models_to_ort'
+100386 INFO: Analyzing hidden import 'onnxruntime.tools.make_dynamic_shape_fixed'
+100389 INFO: Analyzing hidden import 'onnxruntime.tools.offline_tuning'
+100395 INFO: Analyzing hidden import 'onnxruntime.tools.onnx_randomizer'
+100399 INFO: Analyzing hidden import 'onnxruntime.tools.onnxruntime_test'
+100404 INFO: Analyzing hidden import 'onnxruntime.tools.optimize_onnx_model'
+100406 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py'
+100407 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs'
+100409 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ArgType'
+100410 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ArgTypeAndIndex'
+100448 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Attribute'
+100459 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.AttributeType'
+100461 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Checkpoint'
+100465 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedKernelCreateInfos'
+100470 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedNodeIndexAndKernelDefHash'
+100473 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedSessionState'
+100477 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DeprecatedSubGraphSessionState'
+100480 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Dimension'
+100484 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DimensionValue'
+100487 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.DimensionValueType'
+100488 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.EdgeEnd'
+100490 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.FloatProperty'
+100493 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Graph'
+100503 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.InferenceSession'
+100507 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.IntProperty'
+100510 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.KernelTypeStrArgsEntry'
+100514 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.KernelTypeStrResolver'
+100518 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.MapType'
+100521 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Model'
+100529 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ModuleState'
+100534 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Node'
+100545 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.NodeEdge'
+100550 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.NodeType'
+100551 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.NodesToOptimizeIndices'
+100556 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.OpIdKernelTypeStrArgsEntry'
+100560 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.OperatorSetId'
+100563 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.OptimizerGroup'
+100567 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ParameterOptimizerState'
+100570 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.PropertyBag'
+100576 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.RuntimeOptimizationRecord'
+100580 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.RuntimeOptimizationRecordContainerEntry'
+100583 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.RuntimeOptimizations'
+100586 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.SequenceType'
+100589 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Shape'
+100592 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.SparseTensor'
+100596 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.StringProperty'
+100599 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.StringStringEntry'
+100602 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.Tensor'
+100608 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TensorDataType'
+100610 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TensorTypeAndShape'
+100613 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TypeInfo'
+100616 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.TypeInfoValue'
+100617 INFO: Analyzing hidden import 'onnxruntime.tools.ort_format_model.ort_flatbuffers_py.fbs.ValueInfo'
+100620 INFO: Analyzing hidden import 'onnxruntime.tools.pytorch_export_contrib_ops'
+100625 INFO: Analyzing hidden import 'onnxruntime.tools.qdq_helpers'
+100625 INFO: Analyzing hidden import 'onnxruntime.tools.qdq_helpers.optimize_qdq_model'
+100627 INFO: Analyzing hidden import 'onnxruntime.tools.reduced_build_config_parser'
+100632 INFO: Analyzing hidden import 'onnxruntime.tools.remove_initializer_from_input'
+100634 INFO: Analyzing hidden import 'onnxruntime.tools.symbolic_shape_infer'
+100749 INFO: Analyzing hidden import 'onnxruntime.tools.update_onnx_opset'
+100750 INFO: Analyzing hidden import 'onnxruntime.transformers.affinity_helper'
+100753 INFO: Analyzing hidden import 'onnxruntime.transformers.benchmark'
+100895 INFO: Processing standard module hook 'hook-transformers.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
 None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
-84660 INFO: Processing standard module hook 'hook-fsspec.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-87268 INFO: Processing standard module hook 'hook-torchaudio.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-88406 INFO: Processing standard module hook 'hook-regex.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-97001 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
-109028 INFO: Analyzing hidden import 'onnxruntime.transformers.benchmark_helper'
-109045 INFO: Analyzing hidden import 'onnxruntime.transformers.bert_perf_test'
-109059 INFO: Analyzing hidden import 'onnxruntime.transformers.bert_test_data'
-109071 INFO: Analyzing hidden import 'onnxruntime.transformers.compare_bert_results'
-109077 INFO: Analyzing hidden import 'onnxruntime.transformers.constants'
-109078 INFO: Analyzing hidden import 'onnxruntime.transformers.convert_generation'
-109218 INFO: Analyzing hidden import 'onnxruntime.transformers.convert_tf_models_to_pytorch'
-109224 INFO: Analyzing hidden import 'onnxruntime.transformers.convert_to_packing_mode'
-109237 INFO: Analyzing hidden import 'onnxruntime.transformers.dynamo_onnx_helper'
-109243 INFO: Analyzing hidden import 'onnxruntime.transformers.float16'
-109257 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention'
-109284 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_clip'
-109291 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_sam2'
-109303 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_unet'
-109330 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_vae'
-109337 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_bart_attention'
-109349 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_base'
-109353 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_bias_add'
-109355 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_biasgelu'
-109357 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_biassplitgelu'
-109360 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_conformer_attention'
-109367 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_constant_fold'
-109371 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_embedlayer'
-109387 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_fastgelu'
-109397 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gelu'
-109404 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gelu_approximation'
-109405 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gemmfastgelu'
-109409 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gpt_attention'
-109420 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gpt_attention_megatron'
-109428 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gpt_attention_no_past'
-109433 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_group_norm'
-109437 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_layernorm'
-109448 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_mha_dit'
-109460 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_mha_mmdit'
-109471 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_nhwc_conv'
-109475 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_options'
-109480 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_attention'
-109489 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_gelu'
-109492 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_layernorm'
-109494 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_matmul'
-109499 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_quickgelu'
-109501 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_reshape'
-109505 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_rotary_attention'
-109541 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_shape'
-109545 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_simplified_layernorm'
-109549 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_skip_group_norm'
-109555 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_skiplayernorm'
-109561 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_transpose'
-109566 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_utils'
-109576 INFO: Analyzing hidden import 'onnxruntime.transformers.huggingface_models'
-109578 INFO: Analyzing hidden import 'onnxruntime.transformers.import_utils'
-109578 INFO: Analyzing hidden import 'onnxruntime.transformers.io_binding_helper'
-109594 INFO: Analyzing hidden import 'onnxruntime.transformers.large_model_exporter'
-109605 INFO: Analyzing hidden import 'onnxruntime.transformers.metrics'
-109611 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_exporter'
-109630 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model'
-109687 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bart'
-109693 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bert'
-109749 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bert_keras'
-109760 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bert_tf'
-109773 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_clip'
-109775 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_conformer'
-109777 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_gpt2'
-109780 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_mmdit'
-109787 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_phi'
-109812 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_sam2'
-109816 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_t5'
-109836 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_tnlr'
-109841 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_unet'
-109850 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_vae'
-109852 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_utils'
-109854 INFO: Analyzing hidden import 'onnxruntime.transformers.optimizer'
-109866 INFO: Analyzing hidden import 'onnxruntime.transformers.past_helper'
-109870 INFO: Analyzing hidden import 'onnxruntime.transformers.profile_result_processor'
-109879 INFO: Analyzing hidden import 'onnxruntime.transformers.profiler'
-109886 INFO: Analyzing hidden import 'onnxruntime.transformers.quantize_helper'
-110299 INFO: Analyzing hidden import 'onnxruntime.transformers.shape_infer_helper'
-110303 INFO: Analyzing hidden import 'onnxruntime.transformers.shape_optimizer'
-110313 INFO: Analyzing hidden import 'onnxruntime.transformers.torch_onnx_export_helper'
-110315 INFO: Analyzing hidden import 'tokenizers.tools'
-110324 INFO: Processing module hooks (post-graph stage)...
-111025 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-111061 WARNING: Hidden import "pycparser.lextab" not found!
-111061 WARNING: Hidden import "pycparser.yacctab" not found!
-111430 WARNING: Hidden import "importlib_resources.trees" not found!
-111725 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
-113568 INFO: Processing standard module hook 'hook-lxml.objectify.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-113568 INFO: Processing standard module hook 'hook-tzdata.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
-114013 INFO: Performing binary vs. data reclassification (3754 entries)
-114205 INFO: Looking for ctypes DLLs
-114364 INFO: Analyzing run-time hooks ...
-114400 INFO: Including run-time hook 'pyi_rth_inspect.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
-114402 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
-114404 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\rthooks"
-114405 INFO: Including run-time hook 'pyi_rth_pythoncom.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\rthooks"
-114406 INFO: Including run-time hook 'pyi_rth_pywintypes.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\rthooks"
-114407 INFO: Including run-time hook 'pyi_rth_setuptools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
-114410 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
-114655 INFO: Creating base_library.zip...
-114678 INFO: Looking for dynamic libraries
+105312 INFO: Processing standard module hook 'hook-fsspec.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+108359 INFO: Processing standard module hook 'hook-torchaudio.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+109807 INFO: Processing standard module hook 'hook-regex.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+119423 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module"
+133121 INFO: Analyzing hidden import 'onnxruntime.transformers.benchmark_helper'
+133142 INFO: Analyzing hidden import 'onnxruntime.transformers.bert_perf_test'
+133157 INFO: Analyzing hidden import 'onnxruntime.transformers.bert_test_data'
+133171 INFO: Analyzing hidden import 'onnxruntime.transformers.compare_bert_results'
+133177 INFO: Analyzing hidden import 'onnxruntime.transformers.constants'
+133179 INFO: Analyzing hidden import 'onnxruntime.transformers.convert_generation'
+133331 INFO: Analyzing hidden import 'onnxruntime.transformers.convert_tf_models_to_pytorch'
+133338 INFO: Analyzing hidden import 'onnxruntime.transformers.convert_to_packing_mode'
+133352 INFO: Analyzing hidden import 'onnxruntime.transformers.dynamo_onnx_helper'
+133361 INFO: Analyzing hidden import 'onnxruntime.transformers.float16'
+133376 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention'
+133408 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_clip'
+133416 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_sam2'
+133429 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_unet'
+133459 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_attention_vae'
+133468 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_bart_attention'
+133481 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_base'
+133487 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_bias_add'
+133490 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_biasgelu'
+133492 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_biassplitgelu'
+133496 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_conformer_attention'
+133504 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_constant_fold'
+133509 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_embedlayer'
+133528 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_fastgelu'
+133540 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gelu'
+133548 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gelu_approximation'
+133551 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gemmfastgelu'
+133555 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gpt_attention'
+133567 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gpt_attention_megatron'
+133576 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_gpt_attention_no_past'
+133582 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_group_norm'
+133587 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_layernorm'
+133600 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_mha_dit'
+133612 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_mha_mmdit'
+133625 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_nhwc_conv'
+133629 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_options'
+133636 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_attention'
+133646 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_gelu'
+133649 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_layernorm'
+133653 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_qordered_matmul'
+133658 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_quickgelu'
+133661 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_reshape'
+133666 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_rotary_attention'
+133704 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_shape'
+133709 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_simplified_layernorm'
+133714 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_skip_group_norm'
+133721 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_skiplayernorm'
+133728 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_transpose'
+133733 INFO: Analyzing hidden import 'onnxruntime.transformers.fusion_utils'
+133744 INFO: Analyzing hidden import 'onnxruntime.transformers.huggingface_models'
+133748 INFO: Analyzing hidden import 'onnxruntime.transformers.import_utils'
+133749 INFO: Analyzing hidden import 'onnxruntime.transformers.io_binding_helper'
+133765 INFO: Analyzing hidden import 'onnxruntime.transformers.large_model_exporter'
+133778 INFO: Analyzing hidden import 'onnxruntime.transformers.metrics'
+133785 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_exporter'
+133804 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model'
+133863 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bart'
+133869 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bert'
+133929 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bert_keras'
+133942 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_bert_tf'
+133956 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_clip'
+133959 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_conformer'
+133962 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_gpt2'
+133966 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_mmdit'
+133977 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_phi'
+134003 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_sam2'
+134009 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_t5'
+134030 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_tnlr'
+134036 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_unet'
+134045 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_model_vae'
+134048 INFO: Analyzing hidden import 'onnxruntime.transformers.onnx_utils'
+134051 INFO: Analyzing hidden import 'onnxruntime.transformers.optimizer'
+134065 INFO: Analyzing hidden import 'onnxruntime.transformers.past_helper'
+134070 INFO: Analyzing hidden import 'onnxruntime.transformers.profile_result_processor'
+134081 INFO: Analyzing hidden import 'onnxruntime.transformers.profiler'
+134089 INFO: Analyzing hidden import 'onnxruntime.transformers.quantize_helper'
+134550 INFO: Analyzing hidden import 'onnxruntime.transformers.shape_infer_helper'
+134555 INFO: Analyzing hidden import 'onnxruntime.transformers.shape_optimizer'
+134566 INFO: Analyzing hidden import 'onnxruntime.transformers.torch_onnx_export_helper'
+134569 INFO: Analyzing hidden import 'tokenizers.tools'
+134579 INFO: Processing module hooks (post-graph stage)...
+135396 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+135441 WARNING: Hidden import "pycparser.lextab" not found!
+135441 WARNING: Hidden import "pycparser.yacctab" not found!
+135879 WARNING: Hidden import "importlib_resources.trees" not found!
+136229 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks"
+138403 INFO: Processing standard module hook 'hook-lxml.objectify.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+138404 INFO: Processing standard module hook 'hook-tzdata.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks"
+139161 INFO: Performing binary vs. data reclassification (3754 entries)
+140696 INFO: Looking for ctypes DLLs
+140874 INFO: Analyzing run-time hooks ...
+140911 INFO: Including run-time hook 'pyi_rth_inspect.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
+140914 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
+140917 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\rthooks"
+140919 INFO: Including run-time hook 'pyi_rth_pythoncom.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\rthooks"
+140920 INFO: Including run-time hook 'pyi_rth_pywintypes.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\rthooks"
+140922 INFO: Including run-time hook 'pyi_rth_setuptools.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
+140926 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from "C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks"
+141189 INFO: Creating base_library.zip...
+141216 INFO: Looking for dynamic libraries
 None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
 C:\Users\l'y\AppData\Roaming\Python\Python314\site-packages\PyInstaller\building\build_main.py:227: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
 It will be compatible before version 2.0.0.
   __import__(package)
 None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
-121433 INFO: Extra DLL search directories (AddDllDirectory): ["C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\numpy.libs"]
-121433 INFO: Extra DLL search directories (PATH): []
-122516 INFO: Warnings written to D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\warn-agent-core.txt
-123376 INFO: Graph cross-reference written to D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\xref-agent-core.html
-123779 INFO: checking PYZ
-123779 INFO: Building PYZ because PYZ-00.toc is non existent
-123779 INFO: Building PYZ (ZlibArchive) D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\PYZ-00.pyz
-127061 INFO: Building PYZ (ZlibArchive) D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\PYZ-00.pyz completed successfully.
-127313 INFO: checking PKG
-127313 INFO: Building PKG because PKG-00.toc is non existent
-127313 INFO: Building PKG (CArchive) agent-core.pkg
-127360 INFO: Building PKG (CArchive) agent-core.pkg completed successfully.
-127361 INFO: Bootloader C:\Users\l'y\AppData\Roaming\Python\Python314\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
-127361 INFO: checking EXE
-127361 INFO: Building EXE because EXE-00.toc is non existent
-127361 INFO: Building EXE from EXE-00.toc
-127361 INFO: Copying bootloader EXE to D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\agent-core.exe
-127364 INFO: Copying icon to EXE
-127367 INFO: Copying 0 resources to EXE
-127367 INFO: Embedding manifest in EXE
-127370 INFO: Appending PKG archive to EXE
-127400 INFO: Fixing EXE headers
-127615 INFO: Building EXE from EXE-00.toc completed successfully.
-127711 INFO: checking COLLECT
-127711 INFO: Building COLLECT because COLLECT-00.toc is non existent
-127711 INFO: Building COLLECT COLLECT-00.toc
-132443 INFO: Building COLLECT COLLECT-00.toc completed successfully.
-132533 INFO: Build complete! The results are available in: D:\win版客户端开发\Soulmate Agent 开源代码\core\dist
+151307 INFO: Extra DLL search directories (AddDllDirectory): ["C:\\Users\\l'y\\AppData\\Roaming\\Python\\Python314\\site-packages\\numpy.libs"]
+151307 INFO: Extra DLL search directories (PATH): []
+152702 INFO: Warnings written to D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\warn-agent-core.txt
+153582 INFO: Graph cross-reference written to D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\xref-agent-core.html
+153995 INFO: checking PYZ
+153995 INFO: Building PYZ because PYZ-00.toc is non existent
+153995 INFO: Building PYZ (ZlibArchive) D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\PYZ-00.pyz
+157371 INFO: Building PYZ (ZlibArchive) D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\PYZ-00.pyz completed successfully.
+157626 INFO: checking PKG
+157626 INFO: Building PKG because PKG-00.toc is non existent
+157626 INFO: Building PKG (CArchive) agent-core.pkg
+157675 INFO: Building PKG (CArchive) agent-core.pkg completed successfully.
+157677 INFO: Bootloader C:\Users\l'y\AppData\Roaming\Python\Python314\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+157677 INFO: checking EXE
+157677 INFO: Building EXE because EXE-00.toc is non existent
+157677 INFO: Building EXE from EXE-00.toc
+157677 INFO: Copying bootloader EXE to D:\win版客户端开发\Soulmate Agent 开源代码\core\build\.pyi\agent-core\agent-core.exe
+157686 INFO: Copying icon to EXE
+157692 INFO: Copying 0 resources to EXE
+157692 INFO: Embedding manifest in EXE
+157698 INFO: Appending PKG archive to EXE
+157729 INFO: Fixing EXE headers
+158325 INFO: Building EXE from EXE-00.toc completed successfully.
+158426 INFO: checking COLLECT
+158427 INFO: Building COLLECT because COLLECT-00.toc is non existent
+158428 INFO: Building COLLECT COLLECT-00.toc
+176820 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+176904 INFO: Build complete! The results are available in: D:\win版客户端开发\Soulmate Agent 开源代码\core\dist

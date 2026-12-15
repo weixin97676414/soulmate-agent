@@ -26,6 +26,7 @@ import { ConfirmModeButton } from '@/components/chat/ConfirmModeButton'
 
 
 import { GroupAvatar } from '@/components/chat/GroupAvatar'
+import { resolveGroupAvatar } from '@/services/avatarPack'
 import { Markdown } from '@/components/chat/Markdown'
 
 
@@ -191,6 +192,8 @@ function GroupAvatarPicker({
   onChange: (next: string) => void
 }) {
   const inputRef = useRef<HTMLInputElement>(null)
+  
+  const previewSrc = resolveGroupAvatar({ avatar: value })
 
   const pick = async (file: File | undefined) => {
     if (!file) return
@@ -215,9 +218,9 @@ function GroupAvatarPicker({
         title="选择群头像（不选的话会自动配一张）"
         className="group relative h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-[10px] border border-line bg-canvas"
       >
-        {value ? (
+        {previewSrc ? (
           <img
-            src={value}
+            src={previewSrc}
             alt=""
             draggable={false}
             className="h-full w-full object-cover select-none"

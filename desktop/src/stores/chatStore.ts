@@ -458,6 +458,20 @@ function flattenInteraction(
 
 export const useChatStore = create<ChatState>((set, get) => {
   
+  
+  
+  
+  
+  
+  
+  useAssistantStore.getState().setOnActiveChanged((profile) => {
+    set({
+      modelId: profile?.model_id || null,
+      reasoningEffort: profile?.reasoning_effort ?? null,
+    })
+  })
+
+  
 
 
 

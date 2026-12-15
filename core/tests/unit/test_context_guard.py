@@ -50,6 +50,86 @@ def fill(memory: MemoryManager, turns: int, *, chars: int = 40) -> None:
         memory.add_assistant(f"助手第 {index} 条：{'答' * chars}")
 
 
+class TestAutoCompressTrigger:
+
+
+
+
+
+
+
+
+    def test_full_history_drives_compression_even_when_delivery_is_trimmed(self) -> None:
+        
+        token_limit = 500
+        memory = MemoryManager(max_context_tokens=token_limit)
+        fill(memory, turns=12, chars=60)
+
+        
+        
+        assert memory.estimated_tokens() > memory.context_tokens()
+        
+        assert memory.estimated_tokens() > token_limit * 0.8
+
+        guard = ContextGuard(ContextPolicy(compress_threshold=0.8))
+        assert guard.should_compress(memory, token_limit) is True
+
+    def test_compress_once_then_stops_even_if_history_stays_long(self) -> None:
+
+
+
+
+
+
+        memory = MemoryManager(max_context_tokens=600)
+        fill(memory, turns=10, chars=50)
+        guard = ContextGuard(ContextPolicy(compress_threshold=0.8, keep_recent=6))
+        assert guard.should_compress(memory, 600) is True
+
+        before, end = memory.compressible_range(keep_recent=6)
+        memory.set_summary("早期摘要", end)
+        
+        start2, end2 = memory.compressible_range(keep_recent=6)
+        assert start2 >= end2, f"压缩后仍可重复压：{before}:{end} -> {start2}:{end2}"
+        assert guard.should_compress(memory, 600) is False
+
+    def test_no_compression_for_short_history(self) -> None:
+        memory = MemoryManager(max_context_tokens=2000)
+        fill(memory, turns=2, chars=10)
+        guard = ContextGuard(ContextPolicy(compress_threshold=0.8))
+        assert guard.should_compress(memory, 2000) is False
+
+    def test_summarized_history_does_not_retrigger_when_unsummarized_fits(self) -> None:
+
+
+
+
+
+        token_limit = 2000
+        memory = MemoryManager(max_context_tokens=token_limit)
+        fill(memory, turns=20, chars=100)
+        guard = ContextGuard(
+            ContextPolicy(compress_threshold=0.8, keep_recent=6, reserve_tokens=100)
+        )
+        
+        memory.set_summary("早期摘要", 33)
+        start, end = memory.compressible_range(keep_recent=6)
+        assert end > start, "应当还有可压区间，验证不是靠空区间蒙混过关"
+        assert memory.estimated_tokens() > token_limit * 0.8
+        assert guard.should_compress(memory, token_limit) is False
+
+    def test_unsummarized_overflow_still_triggers_compression(self) -> None:
+        token_limit = 2000
+        memory = MemoryManager(max_context_tokens=token_limit)
+        fill(memory, turns=20, chars=100)
+        guard = ContextGuard(
+            ContextPolicy(compress_threshold=0.8, keep_recent=6, reserve_tokens=100)
+        )
+        
+        memory.set_summary("早期摘要", 5)
+        assert guard.should_compress(memory, token_limit) is True
+
+
 
 
 
@@ -156,8 +236,10 @@ class TestCompress:
             FakeSummarizer(error=LLMError("模型挂了")), memory, token_limit=100000
         )
 
-        assert ok is False
-        assert memory.summary == ""
+        
+        
+        assert ok is True
+        assert memory.summary, "兜底摘要必须写进 memory"
 
     @pytest.mark.asyncio
     async def test_existing_summary_is_merged_not_overwritten(self):
@@ -290,3 +372,36 @@ class TestMemorySummary:
         context = memory.get_context()
 
         assert all(message.role != "tool" for message in context) or context[0].role != "tool"
+
+class TestOpenClawCompactionPort:
+
+
+    def test_checkpoint_has_all_nine_headings(self) -> None:
+        from my_agent.agent.context import _SUMMARIZE_SYSTEM, CHECKPOINT_HEADINGS
+        assert len(CHECKPOINT_HEADINGS) == 9
+        for heading in CHECKPOINT_HEADINGS:
+            assert heading in _SUMMARIZE_SYSTEM
+
+    def test_threshold_uses_openclaw_85pct_and_reserve(self) -> None:
+        mem = MemoryManager(max_context_tokens=10000)
+        fill(mem, turns=4, chars=50)
+        used = mem.estimated_tokens()
+        guard = ContextGuard(ContextPolicy(compress_threshold=0.5, reserve_tokens=100))
+        effective = min(10000 * 0.5, 10000 * 0.85, 10000 - 100)
+        assert guard.should_compress(mem, 10000) == (used >= effective)
+
+
+def test_display_uses_delivery_not_full_history() -> None:
+
+    memory = MemoryManager(max_context_tokens=100000)
+    memory.ensure_system('系统')
+    
+    fill(memory, turns=20, chars=60)
+    
+    memory.set_summary('早期摘要', 31)
+
+    full = memory.estimated_tokens()
+    delivered = memory.context_tokens()
+    assert full > delivered, '完整历史必须大于压缩后投递量'
+    
+    assert delivered / 100000 < full / 100000
